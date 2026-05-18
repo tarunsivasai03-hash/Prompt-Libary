@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <h1>Prompt Library</h1>
+      <div class="header-tools" role="region" aria-label="Data tools">
+        <button type="button" id="export-btn" class="tool-btn" aria-label="Export prompts to JSON">⬆ Export</button>
+        <button type="button" id="import-btn" class="tool-btn" aria-label="Import prompts from JSON">⬇ Import</button>
+        <button type="button" id="theme-toggle" class="tool-btn" aria-pressed="false" aria-label="Toggle light and dark mode">🌙</button>
+        <input type="file" id="import-file" accept="application/json" hidden aria-hidden="true" />
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ADD / EDIT PROMPT PANEL -->
+    <section class="panel form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="panel-title">Add New Prompt</h2>
+
+      <form id="prompt-form" novalidate>
+
+        <div class="field-group">
+          <label for="prompt-title">Title <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <input type="text" id="prompt-title" name="title"
+            placeholder="e.g. Code Refactor Assistant"
+            maxlength="120" required aria-describedby="title-hint" />
+          <p class="field-hint" id="title-hint">Max 120 characters.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="model-name">Model <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <input type="text" id="model-name" name="model"
+            placeholder="e.g. gpt-4o, claude-sonnet-4-6"
+            maxlength="100" required aria-describedby="model-hint" />
+          <p class="field-hint" id="model-hint">Target AI model identifier.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="prompt-tags">Tags <span class="optional-text">(Optional)</span></label>
+          <input type="text" id="prompt-tags" name="tags"
+            placeholder="e.g. coding, writing, analysis"
+            aria-describedby="tags-hint" />
+          <p class="field-hint" id="tags-hint">Comma-separated keywords.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="prompt-content">Content <span class="required-asterisk" aria-hidden="true">*</span></label>
+          <textarea id="prompt-content" name="content"
+            placeholder="Enter the full prompt here…"
+            rows="8" required aria-describedby="content-hint"></textarea>
+          <p class="field-hint" id="content-hint">The actual text sent to the AI.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="primary-btn">Save Prompt</button>
+          <button type="reset" id="clear-btn" class="secondary-btn">Clear</button>
+        </div>
+
+        <div id="form-error" class="form-error" role="alert" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <!-- SAVED PROMPTS PANEL -->
+    <section class="panel list-panel" aria-labelledby="saved-prompts-heading">
+      <div class="panel-header">
+        <h2 id="saved-prompts-heading" class="panel-title">Saved Prompts</h2>
+        <span id="prompt-count" class="count-badge" aria-live="polite" aria-atomic="true">0 Prompts</span>
+      </div>
+
+      <div class="search-container">
+        <label for="search-prompts" class="sr-only">Search Prompts</label>
+        <input type="search" id="search-prompts"
+          placeholder="Search by title, tags, or content…"
+          aria-controls="prompts-list" />
+      </div>
+
+      <div id="import-export-messages" class="iemessages" role="status" aria-live="polite" hidden></div>
+
+      <div id="prompts-empty" class="empty-state">
+        <p>No prompts saved yet.<br>Add your first one on the left!</p>
+      </div>
+
+      <div id="prompts-list" class="cards" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- PROMPT CARD TEMPLATE -->
+  <template id="prompt-card-template">
+    <article class="card" data-id="">
+      <div class="card-main">
+        <h3 class="card-title"></h3>
+        <div class="prompt-meta" data-role="metadata"></div>
+        <p class="card-preview"></p>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn copy-btn"   type="button" aria-label="Copy prompt text">Copy</button>
+        <button class="action-btn edit-btn"   type="button" aria-label="Edit prompt">Edit</button>
+        <button class="action-btn delete-btn" type="button" aria-label="Delete prompt">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="app-footer">
+    <p>Local-only storage — clearing browser data will remove your prompts.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
